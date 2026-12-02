@@ -36,7 +36,7 @@
     "@cloudflare/workers-oauth-provider": "1.2.4",
     "@modelcontextprotocol/server": "2.3.1",
     "@sentry/cloudflare": "^11.10.0",
-    "@upstash/ratelimit": "^2.2.1",
+    "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.39.0",
     "fflate": "^0.8.3",
     "xlsx-js-style": "^1.2.0",
