@@ -32,7 +32,7 @@
  * fails here; a missing package is a dead entry and fails here too.
  *
  * Scope: flat string overrides (`"qs": "6.17.1"`) govern every copy of that
- * name anywhere in the tree. Scoped overrides (`"@vercel/nft": { "glob": … }`)
+ * name anywhere in the tree. Scoped overrides (`"@vercel/cli-config": { "zod": … }`)
  * govern the copy each copy of the parent actually resolves (Node's
  * node_modules walk-up), not every copy of that name; the `"."` key names
  * the parent itself. Pins must be exact versions, which is what every override
@@ -144,7 +144,8 @@ describe('package.json overrides are honoured by package-lock.json', () => {
       expect(governed.length, `${child} under ${parent}: not in the lockfile`).toBeGreaterThan(0);
       expectAtOrAboveFloor(governed, floor);
       // A scoped override chooses a major, usually the parent's own (the
-      // `glob` pair goes above it, and was tested there). If npm DROPS the
+      // `@mapbox/node-pre-gyp → tar` entry goes above it, on code nothing here
+      // runs; DEVELOPER_TOOLING.md § npm audit policy). If npm DROPS the
       // nested copy (it did, for the 2026-10 `miniflare → undici` override, on
       // an incremental `--package-lock-only` while a root `undici@8` existed),
       // the parent resolves the root copy instead — above the floor, so the

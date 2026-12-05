@@ -112,11 +112,11 @@
     "@vercel/cli-config": {
       "zod": "4.6.7"
     },
-    "@vercel/nft": {
-      "glob": "14.0.3"
-    },
     "@sentry/bundler-plugins": {
-      "glob": "14.0.3"
+      "glob": "14.0.7"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.0.2"
     }
   },
   "lint-staged": {
