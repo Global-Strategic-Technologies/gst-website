@@ -34,7 +34,7 @@
   "dependencies": {
     "@cfworker/json-schema": "^4.1.6",
     "@cloudflare/workers-oauth-provider": "1.2.4",
-    "@modelcontextprotocol/server": "2.3.1",
+    "@modelcontextprotocol/server": "2.4.0",
     "@sentry/cloudflare": "^11.10.0",
     "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.39.0",
