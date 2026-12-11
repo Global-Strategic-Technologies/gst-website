@@ -52,8 +52,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@astrojs/vercel": "^11.0.22",
-    "@sentry/astro": "11.14.0",
-    "@sentry/browser": "11.14.0",
+    "@sentry/astro": "11.23.0",
+    "@sentry/browser": "11.23.0",
     "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.4.14",
     "chart.js": "^4.6.2",
@@ -104,6 +104,7 @@
     "vitest": "^5.0.0"
   },
   "overrides": {
+    "css-what": "8.1.0",
     "fast-uri": "3.1.9",
     "qs": "6.17.1",
     "@vercel/routing-utils": {
@@ -111,9 +112,6 @@
     },
     "@vercel/cli-config": {
       "zod": "4.6.7"
-    },
-    "@sentry/bundler-plugins": {
-      "glob": "14.0.7"
     },
     "@mapbox/node-pre-gyp": {
       "tar": "8.0.2"
