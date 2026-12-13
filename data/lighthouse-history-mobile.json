@@ -3336,6 +3336,96 @@
           "cls": 0
         }
       }
+    },
+    {
+      "timestamp": "2026-12-13T15:28:58.466Z",
+      "commit": "f2d28cde4622b480ff4ab2912c315ae3fb5559bc",
+      "pages": {
+        "/": {
+          "performance": 96,
+          "fcp": 1726,
+          "lcp": 1726,
+          "tbt": 201,
+          "cls": 0
+        },
+        "/about": {
+          "performance": 72,
+          "fcp": 1545,
+          "lcp": 6830,
+          "tbt": 230,
+          "cls": 0
+        },
+        "/services": {
+          "performance": 95,
+          "fcp": 1722,
+          "lcp": 1722,
+          "tbt": 221,
+          "cls": 0
+        },
+        "/ma-portfolio": {
+          "performance": 88,
+          "fcp": 2639,
+          "lcp": 2639,
+          "tbt": 236,
+          "cls": 0
+        },
+        "/brand": {
+          "performance": 91,
+          "fcp": 2610,
+          "lcp": 2610,
+          "tbt": 155,
+          "cls": 0
+        },
+        "/hub": {
+          "performance": 96,
+          "fcp": 1696,
+          "lcp": 1696,
+          "tbt": 184,
+          "cls": 0
+        },
+        "/hub/tools/tech-debt-calculator": {
+          "performance": 96,
+          "fcp": 1696,
+          "lcp": 1696,
+          "tbt": 207,
+          "cls": 0
+        },
+        "/hub/tools/diligence-machine": {
+          "performance": 88,
+          "fcp": 2169,
+          "lcp": 2169,
+          "tbt": 364,
+          "cls": 0
+        },
+        "/hub/tools/regulatory-map": {
+          "performance": 92,
+          "fcp": 1847,
+          "lcp": 1847,
+          "tbt": 260,
+          "cls": 0
+        },
+        "/hub/tools/techpar": {
+          "performance": 89,
+          "fcp": 1995,
+          "lcp": 1995,
+          "tbt": 381,
+          "cls": 0
+        },
+        "/hub/radar": {
+          "performance": 70,
+          "fcp": 1549,
+          "lcp": 27496,
+          "tbt": 228,
+          "cls": 0.049
+        },
+        "/hub/library": {
+          "performance": 97,
+          "fcp": 1544,
+          "lcp": 1544,
+          "tbt": 199,
+          "cls": 0
+        }
+      }
     }
   ]
 }
