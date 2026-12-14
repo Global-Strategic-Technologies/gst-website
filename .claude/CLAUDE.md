@@ -291,6 +291,7 @@ Repo skills in `.claude/skills/` (single `SKILL.md` with YAML frontmatter; keep 
 - **Source**: `src/data/ma-portfolio/projects.json` — validated by schema-integrity unit tests (`npm run test:run`), which are the authoritative field list
 - **PREPEND new entries** (don't append) — the UI renders in file order with no sort; newest belongs on top
 - **New theme or growth stage?** Add its label to all three `ma-portfolio` catalogs and stamp (`tests/unit/portfolio-labels.test.ts` fails until you do; LOCALIZATION.md § Tool scripts)
+- **Money stays in the report's currency** (`arr`, `arrNumeric`, `currency`); the combined-ARR headline converts to USD with the fixed rates in `src/utils/portfolio-arr.ts`. **New currency?** Add it to `SUPPORTED_CURRENCIES` (`src/schemas/portfolio.ts`, shared with the MCP server), a rate to `USD_PER_UNIT`, and a symbol to `tests/unit/data-validation.test.ts`
 - **Update flow**: edit → `npm run test:run` → commit. Push/PR only with user authorization (Directive 7)
 
 ## 🔍 Code Quality Standards

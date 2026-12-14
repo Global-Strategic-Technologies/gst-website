@@ -21,6 +21,7 @@ import StatsBar from '../components/StatsBar.astro';
 import PortfolioSummary from '../components/PortfolioSummary.astro';
 import PrintReportHeader from '../components/PrintReportHeader.astro';
 import { projects } from '../data/ma-portfolio';
+import { combinedArrUsd } from '../utils/portfolio-arr';
 import type { Locale } from '../i18n/locales';
 import { localizedHref } from '../i18n/routes';
 import { useTranslations } from '../i18n/t';
@@ -35,7 +36,8 @@ const { t } = useTranslations(locale, 'ma-portfolio');
 
 // Calculate statistics
 const uniqueIndustries = new Set(projects.map((p) => p.industry)).size;
-const totalARR = projects.reduce((sum, p) => sum + p.arrNumeric, 0);
+// Records keep their source currency; the headline is in USD (src/utils/portfolio-arr.ts).
+const totalARR = combinedArrUsd(projects);
 const combinedARRLabel = `$${(totalARR / 1e9).toFixed(1)}B+`;
 const minYear = Math.min(...projects.map((p) => p.year));
 const maxYear = Math.max(...projects.map((p) => p.year));

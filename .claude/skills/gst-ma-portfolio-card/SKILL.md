@@ -27,9 +27,9 @@ Read the PDF at `$ARGUMENTS`. Extract the following:
 | `industry`                  | Derive from business description if not explicit                                                              |
 | `theme`                     | Map to closest existing theme value from Step 1 (a new value needs Step 4's label step)                       |
 | `summary`                   | ~30 words describing the technology/product. Do NOT use the real company or product name.                     |
-| `arr`                       | Extract from the report (e.g. `"$74M"`). Search web for estimates if unavailable. Use `"N/A"` as last resort. |
-| `arrNumeric`                | Numeric USD value (e.g. `73838000`). Use `0` if N/A.                                                          |
-| `currency`                  | `"USD"` unless stated otherwise                                                                               |
+| `arr`                       | Extract from the report, prefixed with the currency's symbol (`$` `€` `£` `¥` `A$` `C$`, e.g. `"$74M"`, `"C$85.1M"`). Search web for estimates if unavailable. Use `"N/A"` as last resort. |
+| `arrNumeric`                | The same figure as a number in the record's `currency`, not converted (e.g. `73838000`). Use `0` if N/A. The page converts to USD for its combined-ARR headline (`src/utils/portfolio-arr.ts`). |
+| `currency`                  | The report's currency, one of `SUPPORTED_CURRENCIES` in `src/schemas/portfolio.ts` (USD EUR GBP JPY AUD CAD). A new code also needs a rate in `USD_PER_UNIT` (`src/utils/portfolio-arr.ts`) and a symbol in `tests/unit/data-validation.test.ts`. |
 | `growthStage`               | Map to closest existing value from Step 1 based on company maturity signals                                   |
 | `year`                      | Year of the engagement / report publication                                                                   |
 | `technologies`              | Core platform technologies and key integrations — concise string array                                        |
