@@ -47,6 +47,7 @@ describe('Projects Data Validation', () => {
         GBP: '£',
         JPY: '¥',
         AUD: 'A$',
+        CAD: 'C$',
       };
 
       projects.forEach((project) => {
