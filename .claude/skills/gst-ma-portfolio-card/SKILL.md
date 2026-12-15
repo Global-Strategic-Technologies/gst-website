@@ -27,9 +27,9 @@ Read the PDF at `$ARGUMENTS`. Extract the following:
 | `industry`                  | Derive from business description if not explicit                                                              |
 | `theme`                     | Map to closest existing theme value from Step 1 (a new value needs Step 4's label step)                       |
 | `summary`                   | ~30 words describing the technology/product. Do NOT use the real company or product name.                     |
-| `arr`                       | Extract from the report, prefixed with the currency's symbol (`$` `€` `£` `¥` `A$` `C$`, e.g. `"$74M"`, `"C$85.1M"`). Search web for estimates if unavailable. Use `"N/A"` as last resort. |
-| `arrNumeric`                | The same figure as a number in the record's `currency`, not converted (e.g. `73838000`). Use `0` if N/A. The page converts to USD for its combined-ARR headline (`src/utils/portfolio-arr.ts`). |
-| `currency`                  | The report's currency, one of `SUPPORTED_CURRENCIES` in `src/schemas/portfolio.ts` (USD EUR GBP JPY AUD CAD). A new code also needs a rate in `USD_PER_UNIT` (`src/utils/portfolio-arr.ts`) and a symbol in `tests/unit/data-validation.test.ts`. |
+| `arr`                       | Report figure with its currency symbol (e.g. `"$74M"`, `"C$85M"`); see Money below. `"N/A"` as last resort  |
+| `arrNumeric`                | Same figure as a number in the record's `currency`, not converted (e.g. `74000000`); `0` if N/A              |
+| `currency`                  | The report's currency, one of `SUPPORTED_CURRENCIES` (USD EUR GBP JPY AUD CAD); see Money below               |
 | `growthStage`               | Map to closest existing value from Step 1 based on company maturity signals                                   |
 | `year`                      | Year of the engagement / report publication                                                                   |
 | `technologies`              | Core platform technologies and key integrations — concise string array                                        |
@@ -37,6 +37,10 @@ Read the PDF at `$ARGUMENTS`. Extract the following:
 | `challenge`                 | 1–2 sentences: the core technology assessment challenge                                                       |
 | `solution`                  | 1–2 sentences: key findings and conclusions                                                                   |
 | `engagementCategory`        | Required. `Buy-Side` (investor's diligence on a target) or `Sell-Side` (target's own readiness report)        |
+
+Money — symbols are `$` `€` `£` `¥` `A$` `C$`. If the report gives no figure, search the web for an estimate. Keep the amount in the report's currency; the page converts to USD for its combined-ARR headline (`src/utils/portfolio-arr.ts`). A new currency code needs a value in `SUPPORTED_CURRENCIES` (`src/schemas/portfolio.ts`), a rate in `USD_PER_UNIT` and a symbol in `tests/unit/data-validation.test.ts`.
+
+Anonymity — the repo and the page are public. Leave out details that, together, could identify the target: exact revenue to the decimal (round it), exact record or customer counts, named regions or clients, and specific unfixed security findings (credential or vulnerability counts, breach or intrusion history, pen-test grades). Describe findings by kind and direction instead.
 
 Company name — use the real name only if it appears on the report cover or is explicitly marked non-confidential. Otherwise omit from JSON (no `companyName` field in schema) and use `"N/A"` in the summary table only.
 
