@@ -1,5 +1,38 @@
 [
   {
+    "id": "project-whistler2",
+    "codeName": "Project Whistler2",
+    "industry": "Healthcare IT / EMR Software",
+    "theme": "Healthcare",
+    "summary": "Clinical electronic medical record and patient-access platform for physician clinics, holding tens of millions of patient records in thousands of hosted databases, built on a multi-million-line Java codebase delivered through Citrix from owned data centres and Azure.",
+    "arr": "C$87M",
+    "arrNumeric": 87000000,
+    "currency": "CAD",
+    "growthStage": "Legacy System",
+    "year": 2026,
+    "technologies": [
+      "Java",
+      "TypeScript / Angular",
+      "Apache Tomcat",
+      "Citrix Workspace",
+      "Webswing",
+      "Microsoft SQL Server",
+      "Microsoft Azure",
+      "HAPI FHIR",
+      "Okta / Microsoft Entra ID / Azure AD B2C",
+      "CrowdStrike Falcon / VMware Carbon Black",
+      "Splunk SIEM",
+      "Rapid7",
+      "Mimecast / Zscaler",
+      "Akamai (WAF, CDN)",
+      "Check Point / Palo Alto firewalls"
+    ],
+    "engagementType": "Technical Diligence",
+    "challenge": "A buy-side follow-on diligence on an EMR business being separated from its parent: test whether its security posture fits a large holder of patient records and can run on its own, and use open-source, static-analysis and code-quality scans plus penetration testing to size code risk and technical debt.",
+    "solution": "Preventive controls are mature for the company's size, but several security services and insurance come from the parent and must be replaced or bridged, adding recurring standalone cost not fully reflected in the seller's adjustments. The scans and tests surfaced code and open-source remediation work and below-average extensibility that will slow roadmap delivery. Remediation was sequenced into the first three months after close.",
+    "engagementCategory": "Buy-Side"
+  },
+  {
     "id": "project-pegasus",
     "codeName": "Project Pegasus",
     "industry": "Healthcare Enterprise Software",
