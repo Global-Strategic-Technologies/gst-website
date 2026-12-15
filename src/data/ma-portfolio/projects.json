@@ -241,8 +241,8 @@
       "Azure Kubernetes Service",
       "Azure Service Bus",
       "Azure API Management",
-      "SmileCDR (FHIR)",
-      "Qvera Interface Engine (HL7)",
+      "FHIR server",
+      "HL7 interface engine",
       "Okta",
       "Microsoft Entra ID",
       "Azure AD B2C",
@@ -254,7 +254,7 @@
       "VMware Carbon Black"
     ],
     "engagementType": "Technical Diligence",
-    "challenge": "A first-impressions diligence on a carve-out EMR business whose cost thesis rested on three unvalidated claims: that a product and technology organization of over 200 people was oversized, that retiring Citrix for an in-house browser-streaming stack would yield a C$4M annual saving from 2028, and that a hybrid Azure/data-centre estate held material optimization headroom, all assessed from a data room and a single one-hour management demo.",
+    "challenge": "A first-impressions diligence on a carve-out EMR business whose cost thesis rested on three unvalidated claims: that a product and technology organization of over 200 people was oversized, that retiring Citrix for an in-house browser-streaming stack would yield a multi-million-dollar annual saving from 2028, and that a hybrid Azure/data-centre estate held material optimization headroom, all assessed from a data room and a single one-hour management demo.",
     "solution": "The cost thesis is not yet supported by the evidence. The projected savings from retiring the legacy desktop delivery model omit the replacement infrastructure and licensing that offset them, so the net benefit is unproven. The engineering organization is plausibly oversized, but most of its capacity is absorbed by maintenance and manual quality work, and the disclosed data cannot size a sustainable reduction. Remaining exposure sits in legacy deprecation, fragmented identity, deferred resilience testing, open security remediation, and carve-out costs currently borne by the parent, framed as five priorities for post-LOI diligence.",
     "engagementCategory": "Buy-Side"
   },
