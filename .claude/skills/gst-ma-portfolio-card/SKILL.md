@@ -36,7 +36,7 @@ Read the PDF at `$ARGUMENTS`. Extract the following:
 | `engagementType`            | Use existing value from Step 1                                                                                |
 | `challenge`                 | 1–2 sentences: the core technology assessment challenge                                                       |
 | `solution`                  | 1–2 sentences: key findings and conclusions                                                                   |
-| `engagementCategory`        | Use existing value from Step 1                                                                                |
+| `engagementCategory`        | Required. `Buy-Side` (investor's diligence on a target) or `Sell-Side` (target's own readiness report)        |
 
 Company name — use the real name only if it appears on the report cover or is explicitly marked non-confidential. Otherwise omit from JSON (no `companyName` field in schema) and use `"N/A"` in the summary table only.
 
@@ -46,7 +46,7 @@ Output the following and wait for explicit user confirmation before editing any 
 
 1. Markdown summary table:
 
-   | Code Name | Company Name | Industry | Technology Summary | Year | Key Technologies | Theme | ARR | Growth Stage |
+   | Code Name | Company Name | Industry | Technology Summary | Year | Key Technologies | Theme | ARR | Growth Stage | Engagement Category |
 
 2. The complete JSON record you intend to insert.
 

@@ -40,6 +40,13 @@ describe('Projects Data Validation', () => {
       expect(new Set(names).size).toBe(names.length);
     });
 
+    // The schema keeps engagementCategory optional for MCP callers, but the
+    // portfolio page filters on it, so every record in the data must set it.
+    it('sets engagementCategory (Buy-Side / Sell-Side) on every project', () => {
+      const missing = projects.filter((p) => !p.engagementCategory).map((p) => p.id);
+      expect(missing).toEqual([]);
+    });
+
     it('has currency symbols in `arr` consistent with the `currency` field', () => {
       const currencyMap: Record<Project['currency'], string> = {
         USD: '$',
