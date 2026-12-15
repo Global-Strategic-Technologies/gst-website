@@ -9,7 +9,7 @@ import { z } from 'zod';
  */
 
 /** Supported currency codes for project ARR values. */
-export const SUPPORTED_CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'AUD'] as const;
+export const SUPPORTED_CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD'] as const;
 export const CurrencySchema = z.enum(SUPPORTED_CURRENCIES);
 
 /** The 6 canonical growth stages. Enforced strictly — no string escape hatch. */
@@ -61,7 +61,7 @@ export const ProjectSchema = z.object({
     .nonnegative()
     .describe('Numeric ARR in source currency for sort/aggregate.'),
   currency: CurrencySchema.describe(
-    'ISO currency code for `arrNumeric` (USD | EUR | GBP | JPY | AUD).'
+    'ISO currency code for `arrNumeric` (USD | EUR | GBP | JPY | AUD | CAD).'
   ),
   growthStage: GrowthStageSchema.describe(
     'Canonical growth-stage label (Early-Stage Growth | Scaling Growth | Expansion Stage | Established Market Leader | Mature Enterprise | Legacy System).'
