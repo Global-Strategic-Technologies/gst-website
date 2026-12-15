@@ -48,7 +48,29 @@ Output the following and wait for explicit user confirmation before editing any 
 
    | Code Name | Company Name | Industry | Technology Summary | Year | Key Technologies | Theme | ARR | Growth Stage | Engagement Category |
 
-2. The complete JSON record you intend to insert.
+2. The complete JSON record you intend to insert. Build it by filling in this template rather than writing it from memory. Every key is required, `engagementCategory` included:
+
+   ```json
+   {
+     "id": "",
+     "codeName": "",
+     "industry": "",
+     "theme": "",
+     "summary": "",
+     "arr": "",
+     "arrNumeric": 0,
+     "currency": "",
+     "growthStage": "",
+     "year": 0,
+     "technologies": [],
+     "engagementType": "",
+     "challenge": "",
+     "solution": "",
+     "engagementCategory": ""
+   }
+   ```
+
+   Before asking, check the JSON block itself (not just the table) has all 15 keys, and that `engagementCategory` matches the table's Engagement Category column.
 
 Ask: **"Shall I insert this record into projects.json?"**
 
