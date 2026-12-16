@@ -327,12 +327,30 @@
   --regmap-category-industry: var(--color-distinguish);
   --regmap-category-cyber: var(--color-error);
 
-  /* TechPar — Zone Background Colors */
-  --techpar-zone-ahead-bg: light-dark(rgba(46, 168, 78, 0.08), rgba(46, 168, 78, 0.09));
-  --techpar-zone-underinvest-bg: light-dark(rgba(204, 136, 0, 0.08), rgba(255, 170, 51, 0.09));
-  --techpar-zone-above-bg: light-dark(rgba(204, 136, 0, 0.08), rgba(255, 170, 51, 0.09));
-  --techpar-zone-elevated-bg: light-dark(rgba(217, 54, 54, 0.08), rgba(224, 80, 80, 0.09));
-  --techpar-zone-critical-bg: light-dark(rgba(184, 46, 46, 0.08), rgba(224, 80, 80, 0.09));
+  /* TechPar — Zone Background Colors
+     Tints of the status token each zone already uses for its label and border,
+     so they follow the active palette. They were palette 0's status colours as
+     fixed rgba, which put Mulberry's mauve "ahead" text on a mint tint. */
+  --techpar-zone-ahead-bg: light-dark(
+    color-mix(in srgb, var(--color-success) 8%, transparent),
+    color-mix(in srgb, var(--color-success) 9%, transparent)
+  );
+  --techpar-zone-underinvest-bg: light-dark(
+    color-mix(in srgb, var(--color-warning) 8%, transparent),
+    color-mix(in srgb, var(--color-warning) 9%, transparent)
+  );
+  --techpar-zone-above-bg: light-dark(
+    color-mix(in srgb, var(--color-warning) 8%, transparent),
+    color-mix(in srgb, var(--color-warning) 9%, transparent)
+  );
+  --techpar-zone-elevated-bg: light-dark(
+    color-mix(in srgb, var(--color-error) 8%, transparent),
+    color-mix(in srgb, var(--color-error) 9%, transparent)
+  );
+  --techpar-zone-critical-bg: light-dark(
+    color-mix(in srgb, var(--color-error) 8%, transparent),
+    color-mix(in srgb, var(--color-error) 9%, transparent)
+  );
 
   /* TechPar — Chart Colors */
   --techpar-chart-band-fill: light-dark(var(--color-primary-15), var(--color-primary-13));

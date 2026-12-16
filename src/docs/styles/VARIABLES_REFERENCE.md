@@ -358,20 +358,20 @@ Domain-specific variables for the TechPar tool, defined in `variables.css`. Zone
 
 ### Zone Colors
 
-| Variable                        | Light                     | Dark                       | Usage                              |
-| ------------------------------- | ------------------------- | -------------------------- | ---------------------------------- |
-| `--techpar-zone-underinvest`    | `var(--color-warning)`    | _(inherits)_               | Under-investment zone label/border |
-| `--techpar-zone-underinvest-bg` | `rgba(204, 136, 0, 0.08)` | `rgba(255, 170, 51, 0.09)` | Under-investment zone background   |
-| `--techpar-zone-ahead`          | `var(--color-success)`    | _(inherits)_               | Ahead-of-peers zone label/border   |
-| `--techpar-zone-ahead-bg`       | `rgba(46, 168, 78, 0.08)` | `rgba(46, 168, 78, 0.09)`  | Ahead zone background              |
-| `--techpar-zone-healthy`        | `var(--color-primary)`    | _(inherits)_               | Healthy zone label/border          |
-| `--techpar-zone-healthy-bg`     | `var(--accent-light-bg)`  | _(inherits)_               | Healthy zone background            |
-| `--techpar-zone-above`          | `var(--color-warning)`    | _(inherits)_               | Above-average zone label/border    |
-| `--techpar-zone-above-bg`       | `rgba(204, 136, 0, 0.08)` | `rgba(255, 170, 51, 0.09)` | Above-average zone background      |
-| `--techpar-zone-elevated`       | `var(--color-error)`      | _(inherits)_               | Elevated risk zone label/border    |
-| `--techpar-zone-elevated-bg`    | `rgba(217, 54, 54, 0.08)` | `rgba(224, 80, 80, 0.09)`  | Elevated risk zone background      |
-| `--techpar-zone-critical`       | `var(--color-error)`      | _(inherits)_               | Critical risk zone label/border    |
-| `--techpar-zone-critical-bg`    | `rgba(184, 46, 46, 0.08)` | `rgba(224, 80, 80, 0.09)`  | Critical risk zone background      |
+| Variable                        | Light                    | Dark                    | Usage                              |
+| ------------------------------- | ------------------------ | ----------------------- | ---------------------------------- |
+| `--techpar-zone-underinvest`    | `var(--color-warning)`   | _(inherits)_            | Under-investment zone label/border |
+| `--techpar-zone-underinvest-bg` | `--color-warning` at 8%  | `--color-warning` at 9% | Under-investment zone background   |
+| `--techpar-zone-ahead`          | `var(--color-success)`   | _(inherits)_            | Ahead-of-peers zone label/border   |
+| `--techpar-zone-ahead-bg`       | `--color-success` at 8%  | `--color-success` at 9% | Ahead zone background              |
+| `--techpar-zone-healthy`        | `var(--color-primary)`   | _(inherits)_            | Healthy zone label/border          |
+| `--techpar-zone-healthy-bg`     | `var(--accent-light-bg)` | _(inherits)_            | Healthy zone background            |
+| `--techpar-zone-above`          | `var(--color-warning)`   | _(inherits)_            | Above-average zone label/border    |
+| `--techpar-zone-above-bg`       | `--color-warning` at 8%  | `--color-warning` at 9% | Above-average zone background      |
+| `--techpar-zone-elevated`       | `var(--color-error)`     | _(inherits)_            | Elevated risk zone label/border    |
+| `--techpar-zone-elevated-bg`    | `--color-error` at 8%    | `--color-error` at 9%   | Elevated risk zone background      |
+| `--techpar-zone-critical`       | `var(--color-error)`     | _(inherits)_            | Critical risk zone label/border    |
+| `--techpar-zone-critical-bg`    | `--color-error` at 8%    | `--color-error` at 9%   | Critical risk zone background      |
 
 ### Category Colors
 
