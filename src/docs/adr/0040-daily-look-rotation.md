@@ -1,6 +1,6 @@
 # ADR-0040: The site's look rotates daily — palette by weekday, theme by week of the month
 
-- **Status**: Accepted (2026-09-25)
+- **Status**: Accepted (2026-09-25); **amended 2026-12-16** (Ember replaces Blaze as palette 4)
 - **Source initiative**: operator directive 2026-09-25, shipped alongside ambient motion's public default ([ADR-0039](0039-ambient-motion-is-a-per-browser-design-setting.md) § Amendment) on `feat/opus-5-bl-035`
 
 ## Context
