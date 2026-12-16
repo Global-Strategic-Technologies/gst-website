@@ -187,8 +187,8 @@ html.dark-theme {
   --alt4-color-tertiary-dark: var(--alt4-color-primary-dark);
 
   /* 5: Mulberry */
-  --alt5-color-primary: #d9a0d9;
-  --alt5-color-primary-dark: #cf8fcf;
+  --alt5-color-primary: #cf86cf;
+  --alt5-color-primary-dark: #c47ac4;
   --alt5-color-secondary: #e0b85a;
   --alt5-color-success: #e3b0e3;
   --alt5-color-warning: #e0b85a;
@@ -450,7 +450,7 @@ html.dark-theme.palette-4 {
 }
 
 html.dark-theme.palette-5 {
-  --color-primary-rgb: 217, 160, 217;
+  --color-primary-rgb: 207, 134, 207;
 }
 
 html.dark-theme.palette-6 {
