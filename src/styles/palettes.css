@@ -46,15 +46,19 @@
   --alt4-color-tertiary: #8a4303;
   --alt4-color-tertiary-dark: #723702;
 
-  /* 5: Ultraviolet — vivacious violet + acid lime + hot pink */
-  --alt5-color-primary: #c145ff;
-  --alt5-color-primary-dark: #c24dff;
-  --alt5-color-secondary: #a3e635;
-  --alt5-color-success: #c145ff;
-  --alt5-color-warning: #a3e635;
-  --alt5-color-error: #e11d74;
-  --alt5-color-tertiary: #5a00b3;
-  --alt5-color-tertiary-dark: #3d007a;
+  /* 5: Mulberry — mauve anchored on #854585 + antique gold + crimson, sage accent.
+     #854585 is too dark to carry the dark ink every primary fill holds (3.00:1
+     under #0a0a0a), so it is the text colour (tertiary, success ink) and a
+     lighter mauve of the same hue fills. In light, primary-dark is lighter than
+     primary (as in Ember and Redline): it is a hover fill under dark ink. */
+  --alt5-color-primary: #b97ab9;
+  --alt5-color-primary-dark: #c48ac4;
+  --alt5-color-secondary: #b8892e;
+  --alt5-color-success: #b97ab9;
+  --alt5-color-warning: #b8892e;
+  --alt5-color-error: #c8102e;
+  --alt5-color-tertiary: #854585;
+  --alt5-color-tertiary-dark: #6e386e;
 
   /* 6: Phosphor — terminal-phosphor green + hot fuchsia + crimson alarm */
   --alt6-color-primary: #1fd65f;
@@ -82,9 +86,9 @@
   --alt4-color-authority: #2f4a5e;
   --alt4-color-distinguish: #7d3c6e;
   --alt4-color-subdued: #7a6352;
-  --alt5-color-authority: #4f46e5;
-  --alt5-color-distinguish: #e11d74;
-  --alt5-color-subdued: #6e5c85;
+  --alt5-color-authority: #3b3b6b;
+  --alt5-color-distinguish: #4f7a5a;
+  --alt5-color-subdued: #6e6470;
   --alt6-color-authority: #1f3d7a;
   --alt6-color-distinguish: #e5213b;
   --alt6-color-subdued: #5c6b5c;
@@ -124,13 +128,13 @@
   --alt4-color-authority-ink: #2f4a5e;
   --alt4-color-distinguish-ink: #7d3c6e;
   --alt4-color-subdued-ink: #66503f;
-  --alt5-color-secondary-ink: #3f6908;
-  --alt5-color-success-ink: #7a10ec;
-  --alt5-color-warning-ink: #3f6908;
-  --alt5-color-error-ink: #ad1253;
-  --alt5-color-authority-ink: #4338ca;
-  --alt5-color-distinguish-ink: #ad1253;
-  --alt5-color-subdued-ink: #5c4c72;
+  --alt5-color-secondary-ink: #7a5a12;
+  --alt5-color-success-ink: #854585;
+  --alt5-color-warning-ink: #7a5a12;
+  --alt5-color-error-ink: #a50d26;
+  --alt5-color-authority-ink: #3b3b6b;
+  --alt5-color-distinguish-ink: #3f6448;
+  --alt5-color-subdued-ink: #5e5560;
   /* Palette 6's inks also clear the dim-light bars, so it has no dim entry. */
   --alt6-color-secondary-ink: #8f2c79;
   --alt6-color-success-ink: #0e612b;
@@ -182,13 +186,13 @@ html.dark-theme {
   --alt4-color-tertiary: var(--alt4-color-primary);
   --alt4-color-tertiary-dark: var(--alt4-color-primary-dark);
 
-  /* 5: Ultraviolet */
-  --alt5-color-primary: #c95cff;
-  --alt5-color-primary-dark: #c655ff;
-  --alt5-color-secondary: #bef264;
-  --alt5-color-success: #c28aff;
-  --alt5-color-warning: #bef264;
-  --alt5-color-error: #ff5fa8;
+  /* 5: Mulberry */
+  --alt5-color-primary: #d9a0d9;
+  --alt5-color-primary-dark: #cf8fcf;
+  --alt5-color-secondary: #e0b85a;
+  --alt5-color-success: #e3b0e3;
+  --alt5-color-warning: #e0b85a;
+  --alt5-color-error: #ff6b81;
   --alt5-color-tertiary: var(--alt5-color-primary);
   --alt5-color-tertiary-dark: var(--alt5-color-primary-dark);
 
@@ -218,9 +222,9 @@ html.dark-theme {
   --alt4-color-authority: #9fb8cc;
   --alt4-color-distinguish: #d98cc8;
   --alt4-color-subdued: #a89080;
-  --alt5-color-authority: #a5b4fc;
-  --alt5-color-distinguish: #ff5fa8;
-  --alt5-color-subdued: #9d8cb5;
+  --alt5-color-authority: #b0b0e0;
+  --alt5-color-distinguish: #8fc49c;
+  --alt5-color-subdued: #a89aa8;
   --alt6-color-authority: #8fb0ff;
   --alt6-color-distinguish: #ff5c70;
   --alt6-color-subdued: #95a595;
@@ -383,7 +387,7 @@ html.palette-4 {
 html.palette-5 {
   --color-primary: var(--alt5-color-primary);
   --color-primary-dark: var(--alt5-color-primary-dark);
-  --color-primary-rgb: 193, 69, 255;
+  --color-primary-rgb: 185, 122, 185;
   --color-secondary: var(--alt5-color-secondary);
   --color-success: var(--alt5-color-success);
   --color-warning: var(--alt5-color-warning);
@@ -446,7 +450,7 @@ html.dark-theme.palette-4 {
 }
 
 html.dark-theme.palette-5 {
-  --color-primary-rgb: 201, 92, 255;
+  --color-primary-rgb: 217, 160, 217;
 }
 
 html.dark-theme.palette-6 {
@@ -499,11 +503,11 @@ html.theme-dim:not(.dark-theme) {
   --alt4-color-secondary-ink: #0a5870;
   --alt4-color-success-ink: #843f02;
   --alt4-color-warning-ink: #0a5870;
-  --alt5-color-secondary-ink: #385d07;
-  --alt5-color-success-ink: #6c0ed1;
-  --alt5-color-warning-ink: #385d07;
-  --alt5-color-error-ink: #9e104c;
-  --alt5-color-distinguish-ink: #9e104c;
+  --alt5-color-secondary-ink: #664a0c;
+  --alt5-color-success-ink: #733a73;
+  --alt5-color-warning-ink: #664a0c;
+  --alt5-color-distinguish-ink: #355740;
+  --alt5-color-subdued-ink: #554d57;
   /* Palette 6's neon primary is brand-colour text like teal (exempt from AA by
      ADR-0035 § 1, down to the 1.5:1 floor that keeps it legible). On the gray
      dim-light surfaces #1fd65f drops to 1.41, so dim light deepens it just

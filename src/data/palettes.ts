@@ -38,8 +38,8 @@ export const palettes: Palette[] = [
   },
   {
     id: 5,
-    name: 'Ultraviolet',
-    concept: 'Vivacious violet with acid-lime and hot-pink contrast. Nightclub energy.',
+    name: 'Mulberry',
+    concept: 'Deep mulberry mauve with antique gold, a crimson alarm and a sage accent.',
   },
   {
     id: 6,
@@ -55,7 +55,7 @@ export const PALETTE_NAMES: Record<number, string> = {
   2: '2. Redline',
   3: '3. Admiralty',
   4: '4. Ember',
-  5: '5. Ultraviolet',
+  5: '5. Mulberry',
   6: '6. Phosphor',
 };
 
