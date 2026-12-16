@@ -74,7 +74,7 @@ The site is static (Vercel, prerendered HTML), so the look can only be chosen in
   - `src/scripts/daily-look.ts`, `src/scripts/theme-state.ts`
   - the inline look and colour-edit blocks in `src/layouts/BaseLayout.astro`
   - `src/scripts/palette-manager.ts`, `src/components/ThemeToggle.astro`
-  - `src/styles/palettes.css` (Blaze tertiary), `src/styles/variables.css` (dim sash ink)
+  - `src/styles/variables.css` (dim sash ink)
   - `tests/e2e/helpers/storage-baseline.ts`
 - **Docs:**
   - [BRAND_GUIDELINES.md § Alternative Palette System](../styles/BRAND_GUIDELINES.md#alternative-palette-system) and its "Picks, colour edits and the rotation" subsection
@@ -82,3 +82,11 @@ The site is static (Vercel, prerendered HTML), so the look can only be chosen in
 - **Revisit when:**
   - **An 8th palette is added.** `tests/unit/daily-look.test.ts` fails until `DAY_TO_PALETTE` gives it a place. Decide whether to extend the cycle beyond seven days, or keep the palette panel-only.
   - **Visitors ask to keep their pick.** Picks lasting until midnight were a choice. Making them permanent means dropping the date check, not the rotation.
+
+## Amendment — 2026-12-16: Ember replaces Blaze as palette 4
+
+The operator replaced Blaze with **Ember**, a new palette built around their copper `#cf6c0a`. Ember pairs it with petrol blue `#0f7490`, oxblood `#a3152f` and plum `#7d3c6e`. It keeps Blaze's id, class, `--alt4-*` token names and Friday slot, so the rotation and every selector are unchanged. The Blaze bullet under Consequences stays as the record of that first scan.
+
+- **Tertiary.** As with Blaze, one text-safe copper covers the light side: `#8a4303` in light and dim light. Dark and dim dark use the dark primary. `ink-token-contrast.test.ts` measures it on every theme's surfaces.
+- **primary-dark is lighter than the primary** (`#d4710f`), as in Redline. It is the hover fill of primary actions under dark ink, for example the MCP trial page's Copy key, where it measures 4.83:1. A darker copper would drop to 3.53:1. Where IRL pages use it as text, it measures 3.40:1 on white. This is accent text accepted below AA, the same as the existing primary-dark text in every palette (Blaze measured 3.84).
+- **Sash hover.** The light-theme main-band hover (82% mix toward `--bg-dark`) measures 3.98:1, down from Blaze's 4.89. That is within the hover-mix range the `sash.css` header already accepts. The badge chip (`#4fc3dc`, the dark secondary promoted to light) measures at least 8.25:1 in every theme.

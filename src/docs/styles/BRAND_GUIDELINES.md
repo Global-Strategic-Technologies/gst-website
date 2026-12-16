@@ -258,7 +258,7 @@ The default palette and its alternatives are defined in `src/styles/palettes.css
 | 1   | **Monolith**         | Gray `#8e8e8e`   | Gray `#595959`    | Black and white, grayscale everything    |
 | 2   | **Redline**          | Red `#ff2424`    | Yellow `#ffd400`  | Eye-bleeding signal red, loud on purpose |
 | 3   | **Admiralty**        | Blue `#5a8af2`   | Amber `#ff9f1c`   | Navy depth, signal blue, cold cyan edge  |
-| 4   | **Blaze**            | Orange `#ff6a00` | Blue `#1d4ed8`    | Safety orange against electric blue      |
+| 4   | **Ember**            | Copper `#cf6c0a` | Petrol `#0f7490`  | Burnt copper against deep petrol blue    |
 | 5   | **Ultraviolet**      | Purple `#c145ff` | Lime `#a3e635`    | Vivacious violet, nightclub energy       |
 | 6   | **Phosphor**         | Green `#1fd65f`  | Fuchsia `#ff4fd8` | Terminal phosphor, fuchsia and crimson   |
 
