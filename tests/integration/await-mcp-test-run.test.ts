@@ -205,7 +205,11 @@ describe('await-mcp-test-run.sh — cap arms (opposite operator actions)', () =>
     // authorises an unverified deploy, still requires a LIVE final observation.
     writeStub(`  1) ${body(PENDING)} ;;
   *) exit 1 ;;`);
-    expect(run({ targetSha: SHA, repo: 'o/r' }).code).toBe(3);
+    // capS 3 and the attempts check, as in the case above: at one attempt the final state
+    // is a parsed `count != 0`, which exits 3 without ever exercising the dead-API arm.
+    const r = run({ targetSha: SHA, repo: 'o/r', capS: '3' });
+    expect(r.code).toBe(3);
+    expect(r.attempts).toBeGreaterThan(1);
   });
 
   it('does NOT report exit 4 from a stale count once the API goes dead', () => {
@@ -214,7 +218,12 @@ describe('await-mcp-test-run.sh — cap arms (opposite operator actions)', () =>
     // a dead credential would come to recommend an unverified deploy.
     writeStub(`  1) ${body(ABSENT)} ;;
   *) exit 1 ;;`);
-    expect(run({ targetSha: SHA, repo: 'o/r' }).code).toBe(5);
+    // capS 3 rather than the 1 s default: the dead API has to be the FINAL attempt. When a
+    // cold node parse swallows the one-second budget, attempt 1's live zero is the final
+    // observation and exit 4 is the script's correct answer to a different scenario.
+    const r = run({ targetSha: SHA, repo: 'o/r', capS: '3' });
+    expect(r.code).toBe(5);
+    expect(r.attempts).toBeGreaterThan(1);
   });
 });
 
