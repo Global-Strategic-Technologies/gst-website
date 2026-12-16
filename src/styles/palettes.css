@@ -34,15 +34,17 @@
   --alt3-color-tertiary: #051640;
   --alt3-color-tertiary-dark: #030d26;
 
-  /* 4: Blaze — safety orange + electric blue + hot magenta */
-  --alt4-color-primary: #ff6a00;
-  --alt4-color-primary-dark: #e05500;
-  --alt4-color-secondary: #1d4ed8;
-  --alt4-color-success: #ff6a00;
-  --alt4-color-warning: #1d4ed8;
-  --alt4-color-error: #d6006e;
-  --alt4-color-tertiary: #a34200;
-  --alt4-color-tertiary-dark: #8a3700;
+  /* 4: Ember — burnt copper + deep petrol blue + oxblood, plum accent.
+     primary-dark is LIGHTER than primary (as in Redline): it is the hover fill
+     of primary actions under dark ink, where a darker copper drops below AA. */
+  --alt4-color-primary: #cf6c0a;
+  --alt4-color-primary-dark: #d4710f;
+  --alt4-color-secondary: #0f7490;
+  --alt4-color-success: #cf6c0a;
+  --alt4-color-warning: #0f7490;
+  --alt4-color-error: #a3152f;
+  --alt4-color-tertiary: #8a4303;
+  --alt4-color-tertiary-dark: #723702;
 
   /* 5: Ultraviolet — vivacious violet + acid lime + hot pink */
   --alt5-color-primary: #c145ff;
@@ -77,8 +79,8 @@
   --alt3-color-authority: #1e4fd8;
   --alt3-color-distinguish: #00a3b8;
   --alt3-color-subdued: #5a6480;
-  --alt4-color-authority: #3730a3;
-  --alt4-color-distinguish: #d6006e;
+  --alt4-color-authority: #2f4a5e;
+  --alt4-color-distinguish: #7d3c6e;
   --alt4-color-subdued: #7a6352;
   --alt5-color-authority: #4f46e5;
   --alt5-color-distinguish: #e11d74;
@@ -115,12 +117,12 @@
   --alt3-color-authority-ink: #1a45c0;
   --alt3-color-distinguish-ink: #00687a;
   --alt3-color-subdued-ink: #4d5670;
-  --alt4-color-secondary-ink: #1d4ed8;
-  --alt4-color-success-ink: #9e3f00;
-  --alt4-color-warning-ink: #1d4ed8;
-  --alt4-color-error-ink: #b3005c;
-  --alt4-color-authority-ink: #3730a3;
-  --alt4-color-distinguish-ink: #b3005c;
+  --alt4-color-secondary-ink: #0d6680;
+  --alt4-color-success-ink: #9a4d05;
+  --alt4-color-warning-ink: #0d6680;
+  --alt4-color-error-ink: #a3152f;
+  --alt4-color-authority-ink: #2f4a5e;
+  --alt4-color-distinguish-ink: #7d3c6e;
   --alt4-color-subdued-ink: #66503f;
   --alt5-color-secondary-ink: #3f6908;
   --alt5-color-success-ink: #7a10ec;
@@ -170,13 +172,13 @@ html.dark-theme {
   --alt3-color-tertiary: var(--alt3-color-primary);
   --alt3-color-tertiary-dark: var(--alt3-color-primary-dark);
 
-  /* 4: Blaze */
-  --alt4-color-primary: #ff7a1a;
-  --alt4-color-primary-dark: #ff6a00;
-  --alt4-color-secondary: #60a5fa;
-  --alt4-color-success: #ff8c3a;
-  --alt4-color-warning: #60a5fa;
-  --alt4-color-error: #ff4fa3;
+  /* 4: Ember */
+  --alt4-color-primary: #f0913a;
+  --alt4-color-primary-dark: #e07d1f;
+  --alt4-color-secondary: #4fc3dc;
+  --alt4-color-success: #f5a35c;
+  --alt4-color-warning: #4fc3dc;
+  --alt4-color-error: #ff7b8f;
   --alt4-color-tertiary: var(--alt4-color-primary);
   --alt4-color-tertiary-dark: var(--alt4-color-primary-dark);
 
@@ -213,8 +215,8 @@ html.dark-theme {
   --alt3-color-authority: #8fb0ff;
   --alt3-color-distinguish: #2fe0f0;
   --alt3-color-subdued: #8d97b3;
-  --alt4-color-authority: #a5b4fc;
-  --alt4-color-distinguish: #ff4fa3;
+  --alt4-color-authority: #9fb8cc;
+  --alt4-color-distinguish: #d98cc8;
   --alt4-color-subdued: #a89080;
   --alt5-color-authority: #a5b4fc;
   --alt5-color-distinguish: #ff5fa8;
@@ -355,12 +357,12 @@ html.palette-3 {
 html.palette-4 {
   --color-primary: var(--alt4-color-primary);
   --color-primary-dark: var(--alt4-color-primary-dark);
-  --color-primary-rgb: 255, 106, 0;
+  --color-primary-rgb: 207, 108, 10;
   --color-secondary: var(--alt4-color-secondary);
-  /* Badge chip fill: the light-theme secondary (#1d4ed8) is too dark under the
-     chip's dark ink; #60a5fa is the dark-theme secondary, so this only changes
-     light theme. */
-  --sash-badge-bg: #60a5fa;
+  /* Badge chip fill: the light-theme secondary (#0f7490) is too dark under the
+     chip's dark ink; #4fc3dc is the dark-theme secondary, so this only changes
+     light theme. Measured 9.59:1 under #0a0a0a, 8.25:1 under dim dark's #1c1c1c. */
+  --sash-badge-bg: #4fc3dc;
   --color-success: var(--alt4-color-success);
   --color-warning: var(--alt4-color-warning);
   --color-error: var(--alt4-color-error);
@@ -440,7 +442,7 @@ html.dark-theme.palette-3 {
 }
 
 html.dark-theme.palette-4 {
-  --color-primary-rgb: 255, 122, 26;
+  --color-primary-rgb: 240, 145, 58;
 }
 
 html.dark-theme.palette-5 {
@@ -494,11 +496,9 @@ html.theme-dim:not(.dark-theme) {
   --alt3-color-error-ink: #005c6c;
   --alt3-color-distinguish-ink: #005c6c;
   --alt3-color-subdued-ink: #4b536d;
-  --alt4-color-secondary-ink: #1a47c5;
-  --alt4-color-success-ink: #903900;
-  --alt4-color-warning-ink: #1a47c5;
-  --alt4-color-error-ink: #9e0051;
-  --alt4-color-distinguish-ink: #9e0051;
+  --alt4-color-secondary-ink: #0a5870;
+  --alt4-color-success-ink: #843f02;
+  --alt4-color-warning-ink: #0a5870;
   --alt5-color-secondary-ink: #385d07;
   --alt5-color-success-ink: #6c0ed1;
   --alt5-color-warning-ink: #385d07;
