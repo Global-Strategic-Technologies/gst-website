@@ -33,13 +33,13 @@ export const palettes: Palette[] = [
   },
   {
     id: 4,
-    name: 'Blaze',
-    concept: 'Safety-orange heat against electric blue, with a hot-magenta spark.',
+    name: 'Ember',
+    concept: 'Burnt copper against deep petrol blue, with an oxblood alarm and a plum accent.',
   },
   {
     id: 5,
-    name: 'Ultraviolet',
-    concept: 'Vivacious violet with acid-lime and hot-pink contrast. Nightclub energy.',
+    name: 'Mulberry',
+    concept: 'Deep mulberry mauve with antique gold, a crimson alarm and a sage accent.',
   },
   {
     id: 6,
@@ -54,8 +54,8 @@ export const PALETTE_NAMES: Record<number, string> = {
   1: '1. Monolith',
   2: '2. Redline',
   3: '3. Admiralty',
-  4: '4. Blaze',
-  5: '5. Ultraviolet',
+  4: '4. Ember',
+  5: '5. Mulberry',
   6: '6. Phosphor',
 };
 

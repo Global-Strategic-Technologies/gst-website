@@ -258,8 +258,8 @@ The default palette and its alternatives are defined in `src/styles/palettes.css
 | 1   | **Monolith**         | Gray `#8e8e8e`   | Gray `#595959`    | Black and white, grayscale everything    |
 | 2   | **Redline**          | Red `#ff2424`    | Yellow `#ffd400`  | Eye-bleeding signal red, loud on purpose |
 | 3   | **Admiralty**        | Blue `#5a8af2`   | Amber `#ff9f1c`   | Navy depth, signal blue, cold cyan edge  |
-| 4   | **Blaze**            | Orange `#ff6a00` | Blue `#1d4ed8`    | Safety orange against electric blue      |
-| 5   | **Ultraviolet**      | Purple `#c145ff` | Lime `#a3e635`    | Vivacious violet, nightclub energy       |
+| 4   | **Ember**            | Copper `#cf6c0a` | Petrol `#0f7490`  | Burnt copper against deep petrol blue    |
+| 5   | **Mulberry**         | Mauve `#b97ab9`  | Gold `#b8892e`    | Mulberry mauve anchored on `#854585`     |
 | 6   | **Phosphor**         | Green `#1fd65f`  | Fuchsia `#ff4fd8` | Terminal phosphor, fuchsia and crimson   |
 
 **Adding a palette:** decide its weekday in `DAY_TO_PALETTE` (`src/scripts/daily-look.ts`; seven palettes fill the seven days, and `tests/unit/daily-look.test.ts` fails until the new one has a place, see ADR-0040). Also add it to the `:not(.palette-1, …, .palette-6)` lists in `palettes.css` § Dim-light inks, or it inherits palette 0's dim ink values ([ADR-0038](../adr/0038-four-state-theme-dim-light-dim-dark.md)), and to the `ALT_PALETTES` list in `tests/integration/ink-token-contrast.test.ts`, which measures its inks. The PalettePanel tabs, including the mobile header grid, size themselves from `src/data/palettes.ts`.

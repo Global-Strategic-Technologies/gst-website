@@ -27,16 +27,20 @@ Read the PDF at `$ARGUMENTS`. Extract the following:
 | `industry`                  | Derive from business description if not explicit                                                              |
 | `theme`                     | Map to closest existing theme value from Step 1 (a new value needs Step 4's label step)                       |
 | `summary`                   | ~30 words describing the technology/product. Do NOT use the real company or product name.                     |
-| `arr`                       | Extract from the report (e.g. `"$74M"`). Search web for estimates if unavailable. Use `"N/A"` as last resort. |
-| `arrNumeric`                | Numeric USD value (e.g. `73838000`). Use `0` if N/A.                                                          |
-| `currency`                  | `"USD"` unless stated otherwise                                                                               |
+| `arr`                       | Report figure with its currency symbol (e.g. `"$74M"`, `"C$85M"`); see Money below. `"N/A"` as last resort  |
+| `arrNumeric`                | Same figure as a number in the record's `currency`, not converted (e.g. `74000000`); `0` if N/A              |
+| `currency`                  | The report's currency, one of `SUPPORTED_CURRENCIES` (USD EUR GBP JPY AUD CAD); see Money below               |
 | `growthStage`               | Map to closest existing value from Step 1 based on company maturity signals                                   |
 | `year`                      | Year of the engagement / report publication                                                                   |
 | `technologies`              | Core platform technologies and key integrations — concise string array                                        |
 | `engagementType`            | Use existing value from Step 1                                                                                |
 | `challenge`                 | 1–2 sentences: the core technology assessment challenge                                                       |
 | `solution`                  | 1–2 sentences: key findings and conclusions                                                                   |
-| `engagementCategory`        | Use existing value from Step 1                                                                                |
+| `engagementCategory`        | Required. `Buy-Side` (investor's diligence on a target) or `Sell-Side` (target's own readiness report)        |
+
+Money — symbols are `$` `€` `£` `¥` `A$` `C$`. If the report gives no figure, search the web for an estimate. Keep the amount in the report's currency; the page converts to USD for its combined-ARR headline (`src/utils/portfolio-arr.ts`). A new currency code needs a value in `SUPPORTED_CURRENCIES` (`src/schemas/portfolio.ts`), a rate in `USD_PER_UNIT` and a symbol in `tests/unit/data-validation.test.ts`.
+
+Anonymity — the repo and the page are public. Leave out details that, together, could identify the target: exact revenue to the decimal (round it), exact record or customer counts, named regions or clients, and specific unfixed security findings (credential or vulnerability counts, breach or intrusion history, pen-test grades). Describe findings by kind and direction instead.
 
 Company name — use the real name only if it appears on the report cover or is explicitly marked non-confidential. Otherwise omit from JSON (no `companyName` field in schema) and use `"N/A"` in the summary table only.
 
@@ -46,9 +50,31 @@ Output the following and wait for explicit user confirmation before editing any 
 
 1. Markdown summary table:
 
-   | Code Name | Company Name | Industry | Technology Summary | Year | Key Technologies | Theme | ARR | Growth Stage |
+   | Code Name | Company Name | Industry | Technology Summary | Year | Key Technologies | Theme | ARR | Growth Stage | Engagement Category |
 
-2. The complete JSON record you intend to insert.
+2. The complete JSON record you intend to insert. Build it by filling in this template rather than writing it from memory. Every key is required, `engagementCategory` included:
+
+   ```json
+   {
+     "id": "",
+     "codeName": "",
+     "industry": "",
+     "theme": "",
+     "summary": "",
+     "arr": "",
+     "arrNumeric": 0,
+     "currency": "",
+     "growthStage": "",
+     "year": 0,
+     "technologies": [],
+     "engagementType": "",
+     "challenge": "",
+     "solution": "",
+     "engagementCategory": ""
+   }
+   ```
+
+   Before asking, check the JSON block itself (not just the table) has all 15 keys, and that `engagementCategory` matches the table's Engagement Category column.
 
 Ask: **"Shall I insert this record into projects.json?"**
 

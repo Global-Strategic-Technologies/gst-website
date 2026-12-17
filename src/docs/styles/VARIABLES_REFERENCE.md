@@ -323,7 +323,7 @@ The tokens `.brutal-sash` reads (`src/styles/components/sash.css`). Borders, hov
 | `--sash-ink`      | `var(--bg-dark)`; `#0a0a0a` in dim | The label, and the under-band's background      |
 | `--sash-badge-bg` | `var(--color-secondary)`           | The badge chip's fill, under `--bg-dark` ink    |
 
-No palette re-points `--sash-ink`: since BL-165 every palette's primary is light enough for the dark ink in both themes (palettes 1, 3 and 5 had their light-theme fills lightened for exactly this). A future palette whose light-theme primary is dark would add `--sash-ink: light-dark(var(--text-dark-primary), var(--bg-dark))` — note the token names read backwards, `--text-dark-primary` is the LIGHT ink, i.e. text _for_ dark surfaces. `--sash-badge-bg` is re-pointed for two palettes whose light-theme secondary measures under 4.5:1 against the chip's dark ink: `palette-1` (`#a6a6a6`, its dark-theme secondary promoted to both themes, replacing `#595959`) and `palette-4` (`#60a5fa`, replacing `#1d4ed8` — light theme only in effect, since that is already its dark-theme secondary).
+No palette re-points `--sash-ink`: since BL-165 every palette's primary is light enough for the dark ink in both themes (palettes 1, 3 and 5 had their light-theme fills lightened for exactly this). A future palette whose light-theme primary is dark would add `--sash-ink: light-dark(var(--text-dark-primary), var(--bg-dark))` — note the token names read backwards, `--text-dark-primary` is the LIGHT ink, i.e. text _for_ dark surfaces. `--sash-badge-bg` is re-pointed for two palettes whose light-theme secondary measures under 4.5:1 against the chip's dark ink: `palette-1` (`#a6a6a6`, its dark-theme secondary promoted to both themes, replacing `#595959`) and `palette-4` (`#4fc3dc`, replacing `#0f7490` — light theme only in effect, since that is already its dark-theme secondary).
 
 ### Miscellaneous
 
@@ -358,20 +358,20 @@ Domain-specific variables for the TechPar tool, defined in `variables.css`. Zone
 
 ### Zone Colors
 
-| Variable                        | Light                     | Dark                       | Usage                              |
-| ------------------------------- | ------------------------- | -------------------------- | ---------------------------------- |
-| `--techpar-zone-underinvest`    | `var(--color-warning)`    | _(inherits)_               | Under-investment zone label/border |
-| `--techpar-zone-underinvest-bg` | `rgba(204, 136, 0, 0.08)` | `rgba(255, 170, 51, 0.09)` | Under-investment zone background   |
-| `--techpar-zone-ahead`          | `var(--color-success)`    | _(inherits)_               | Ahead-of-peers zone label/border   |
-| `--techpar-zone-ahead-bg`       | `rgba(46, 168, 78, 0.08)` | `rgba(46, 168, 78, 0.09)`  | Ahead zone background              |
-| `--techpar-zone-healthy`        | `var(--color-primary)`    | _(inherits)_               | Healthy zone label/border          |
-| `--techpar-zone-healthy-bg`     | `var(--accent-light-bg)`  | _(inherits)_               | Healthy zone background            |
-| `--techpar-zone-above`          | `var(--color-warning)`    | _(inherits)_               | Above-average zone label/border    |
-| `--techpar-zone-above-bg`       | `rgba(204, 136, 0, 0.08)` | `rgba(255, 170, 51, 0.09)` | Above-average zone background      |
-| `--techpar-zone-elevated`       | `var(--color-error)`      | _(inherits)_               | Elevated risk zone label/border    |
-| `--techpar-zone-elevated-bg`    | `rgba(217, 54, 54, 0.08)` | `rgba(224, 80, 80, 0.09)`  | Elevated risk zone background      |
-| `--techpar-zone-critical`       | `var(--color-error)`      | _(inherits)_               | Critical risk zone label/border    |
-| `--techpar-zone-critical-bg`    | `rgba(184, 46, 46, 0.08)` | `rgba(224, 80, 80, 0.09)`  | Critical risk zone background      |
+| Variable                        | Light                    | Dark                    | Usage                              |
+| ------------------------------- | ------------------------ | ----------------------- | ---------------------------------- |
+| `--techpar-zone-underinvest`    | `var(--color-warning)`   | _(inherits)_            | Under-investment zone label/border |
+| `--techpar-zone-underinvest-bg` | `--color-warning` at 8%  | `--color-warning` at 9% | Under-investment zone background   |
+| `--techpar-zone-ahead`          | `var(--color-success)`   | _(inherits)_            | Ahead-of-peers zone label/border   |
+| `--techpar-zone-ahead-bg`       | `--color-success` at 8%  | `--color-success` at 9% | Ahead zone background              |
+| `--techpar-zone-healthy`        | `var(--color-primary)`   | _(inherits)_            | Healthy zone label/border          |
+| `--techpar-zone-healthy-bg`     | `var(--accent-light-bg)` | _(inherits)_            | Healthy zone background            |
+| `--techpar-zone-above`          | `var(--color-warning)`   | _(inherits)_            | Above-average zone label/border    |
+| `--techpar-zone-above-bg`       | `--color-warning` at 8%  | `--color-warning` at 9% | Above-average zone background      |
+| `--techpar-zone-elevated`       | `var(--color-error)`     | _(inherits)_            | Elevated risk zone label/border    |
+| `--techpar-zone-elevated-bg`    | `--color-error` at 8%    | `--color-error` at 9%   | Elevated risk zone background      |
+| `--techpar-zone-critical`       | `var(--color-error)`     | _(inherits)_            | Critical risk zone label/border    |
+| `--techpar-zone-critical-bg`    | `--color-error` at 8%    | `--color-error` at 9%   | Critical risk zone background      |
 
 ### Category Colors
 

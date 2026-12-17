@@ -127,7 +127,7 @@ describe('palette tab icons', () => {
   it('reads the light-theme primaries (known-present values)', () => {
     // First, so a drifting extractor cannot make the checks below vacuous.
     expect(tokens['--alt1-color-primary']).toBe('#8e8e8e');
-    expect(tokens['--alt5-color-primary']).toBe('#c145ff');
+    expect(tokens['--alt5-color-primary']).toBe('#b97ab9');
     expect(favicon).toContain('stroke="#05cd99"');
   });
 
