@@ -1,6 +1,6 @@
 # ADR-0040: The site's look rotates daily — palette by weekday, theme by week of the month
 
-- **Status**: Accepted (2026-09-25)
+- **Status**: Accepted (2026-09-25); **amended 2026-12-16** (Ember and Mulberry replace palettes 4 and 5)
 - **Source initiative**: operator directive 2026-09-25, shipped alongside ambient motion's public default ([ADR-0039](0039-ambient-motion-is-a-per-browser-design-setting.md) § Amendment) on `feat/opus-5-bl-035`
 
 ## Context
@@ -74,7 +74,7 @@ The site is static (Vercel, prerendered HTML), so the look can only be chosen in
   - `src/scripts/daily-look.ts`, `src/scripts/theme-state.ts`
   - the inline look and colour-edit blocks in `src/layouts/BaseLayout.astro`
   - `src/scripts/palette-manager.ts`, `src/components/ThemeToggle.astro`
-  - `src/styles/palettes.css` (Blaze tertiary), `src/styles/variables.css` (dim sash ink)
+  - `src/styles/variables.css` (dim sash ink)
   - `tests/e2e/helpers/storage-baseline.ts`
 - **Docs:**
   - [BRAND_GUIDELINES.md § Alternative Palette System](../styles/BRAND_GUIDELINES.md#alternative-palette-system) and its "Picks, colour edits and the rotation" subsection
@@ -82,3 +82,22 @@ The site is static (Vercel, prerendered HTML), so the look can only be chosen in
 - **Revisit when:**
   - **An 8th palette is added.** `tests/unit/daily-look.test.ts` fails until `DAY_TO_PALETTE` gives it a place. Decide whether to extend the cycle beyond seven days, or keep the palette panel-only.
   - **Visitors ask to keep their pick.** Picks lasting until midnight were a choice. Making them permanent means dropping the date check, not the rotation.
+
+## Amendment — 2026-12-16: Ember and Mulberry replace palettes 4 and 5
+
+### Ember replaces Blaze (palette 4)
+
+The operator replaced Blaze with **Ember**, a new palette built around their copper `#cf6c0a`. Ember pairs it with petrol blue `#0f7490`, oxblood `#a3152f` and plum `#7d3c6e`. It keeps Blaze's id, class, `--alt4-*` token names and Friday slot, so the rotation and every selector are unchanged. The Blaze bullet under Consequences stays as the record of that first scan.
+
+- **Tertiary.** As with Blaze, one text-safe copper covers the light side: `#8a4303` in light and dim light. Dark and dim dark use the dark primary. `ink-token-contrast.test.ts` measures it on every theme's surfaces.
+- **In light, primary-dark is lighter than the primary** (`#d4710f`), as in Redline. It is the hover fill of primary actions under dark ink, for example the MCP trial page's Copy key, where it measures 4.83:1. A darker copper would drop to 3.53:1. Where IRL pages use it as text, it measures 3.40:1 on white. This is accent text accepted below AA, the same as the existing primary-dark text in every palette (Blaze measured 3.84).
+- **Sash hover.** The light-theme main-band hover (82% mix toward `--bg-dark`) measures 3.98:1, down from Blaze's 4.89. That is within the hover-mix range the `sash.css` header already accepts. The badge chip (`#4fc3dc`, the dark secondary promoted to light) measures at least 8.25:1 in every theme.
+
+### Mulberry replaces Ultraviolet (palette 5)
+
+The operator replaced Ultraviolet with **Mulberry**, anchored on their mauve `#854585`. Mulberry pairs it with antique gold `#b8892e`, crimson `#c8102e`, sage `#4f7a5a` and ink indigo `#3b3b6b`. It keeps Ultraviolet's id, class, `--alt5-*` token names and Saturday slot. The operator accepted that Mulberry's mauve sits near Ember's plum accent on the neighbouring day.
+
+- **The operator's colour is the text colour, not the fill.** Every primary fill carries dark ink. `#854585` measures 3.00:1 under `#0a0a0a` and 2.56:1 under the hover ink, so it cannot be the primary. It is the tertiary and the success ink instead, at 6.59:1 on white and at least 4.80:1 on the dim-light surfaces. A lighter mauve of the same hue fills: `#b97ab9`, which is 3.21:1 as text on white, brand-colour text like every palette's primary. The other choice was to make `#854585` the fill and add a light "on-primary" ink token to every component that draws on the primary. The operator rejected that.
+- **In light, primary-dark is lighter than the primary** (`#c48ac4`), as in Ember. It passes as a hover fill under dark ink. Where the IRL pages use it as text, it measures 2.70:1 on white. That is accepted accent text, inside the existing Phosphor range (1.94–2.36).
+- **Dark is deeper than a pastel.** The first dark primary, `#d9a0d9`, read as lilac in review, so the operator chose a deeper `#cf86cf`. Its hover fill is `#c47ac4`. Both pass under dark ink, and `#cf86cf` measures 5.74:1 or more as text on the dim-dark surfaces.
+- **Sash and badge.** The light-theme main-band hover measures 4.45:1, and the dark one at least 5.32:1. The badge needs no override: the gold secondary clears 4.5:1 under both `#0a0a0a` and `#1c1c1c`.
