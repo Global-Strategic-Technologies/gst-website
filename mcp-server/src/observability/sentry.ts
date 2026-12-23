@@ -41,10 +41,17 @@
  * The SDK's built-in sensitive-key snippets (`auth`, `bearer`, `token`,
  * `key`, `cookie`, …) are applied on top of any `deny` list, so
  * Authorization / X-API-Key stay filtered either way.
+ *
+ * `satisfies ExhaustiveDataCollection` makes the typecheck fail when an SDK
+ * update adds a category, because an unset one is collected by default. Each
+ * new key is then decided here before it ships. `stackFrameVariables` is off
+ * (local variables can hold tool input); `mcp` is off explicitly (it would
+ * otherwise fall back to `genAI`); `frameContextLines` keeps the SDK default
+ * of 5 source lines, which carry code, not caller data.
  */
 
 import * as Sentry from '@sentry/cloudflare';
-import type { CloudflareOptions } from '@sentry/cloudflare';
+import type { CloudflareOptions, ExhaustiveDataCollection } from '@sentry/cloudflare';
 import type { Env } from '../env';
 
 const PII_HEADER_DENYLIST = ['forwarded', '-ip', 'remote-', 'via', '-user'];
@@ -59,10 +66,13 @@ export const DATA_COLLECTION = {
   httpBodies: [],
   urlQueryParams: { deny: PII_HEADER_DENYLIST },
   genAI: { inputs: false, outputs: false },
+  mcp: { inputs: false, outputs: false },
   databaseQueryData: false,
   queues: false,
   graphQL: { document: false, variables: false },
-} satisfies CloudflareOptions['dataCollection'];
+  stackFrameVariables: false,
+  frameContextLines: 5,
+} satisfies ExhaustiveDataCollection;
 
 /**
  * Sentry options callback used by `withSentry`. Returns undefined when
