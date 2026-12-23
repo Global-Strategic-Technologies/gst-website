@@ -45,9 +45,12 @@ describe('Sentry Client Config (privacy-first policy)', () => {
       httpBodies: [],
       urlQueryParams: { deny },
       genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
       databaseQueryData: false,
       queues: false,
       graphQL: { document: false, variables: false },
+      stackFrameVariables: false,
+      frameContextLines: 5,
     });
     for (const file of ['sentry.client.config.ts', 'sentry.server.config.ts']) {
       const src = readSrc(file);
