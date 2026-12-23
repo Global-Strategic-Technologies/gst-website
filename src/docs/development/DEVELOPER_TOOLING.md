@@ -731,7 +731,9 @@ SENTRY_AUTH_TOKEN=x SENTRY_ORG=x SENTRY_PROJECT=x npx astro sync
 
 ### SDK version pins
 
-`@sentry/astro` and `@sentry/browser` are pinned exactly, to the same version (`11.23.0` since 2026-12-10). `@sentry/browser` must stay exact so it cannot drift from the version `@sentry/astro` pins, which would put a second SDK copy in the client bundle. The `sentry` Dependabot group moves them together. `@sentry/cloudflare` (`mcp-server`) floats on a caret.
+`@sentry/astro` and `@sentry/browser` are pinned exactly, to the same version (`11.28.0` since 2026-12-22). `@sentry/browser` must stay exact so it cannot drift from the version `@sentry/astro` pins, which would put a second SDK copy in the client bundle. The `sentry` Dependabot group is meant to move them together. `@sentry/cloudflare` (`mcp-server`) floats on a caret, kept at the same floor so the tree holds one `@sentry/core`.
+
+**Do not merge split Sentry PRs one at a time.** On 2026-12-11 Dependabot opened the three packages as separate PRs (#629, #631, #632) despite the group, which has existed since 2026-09-27. Merging #629 or #631 alone would have desynchronised the exact pins. They were replaced by one combined bump to `11.28.0` (2026-12-22), checked with the placeholder-credential `astro sync` above, `npm run build` (the client bundle carries only `11.28.0`), the `mcp-server` typecheck and `test:mcp`. `11.29.0`, a day old at the time, was passed over for the same reason as below.
 
 **History: the 11.15–11.16 hold (2026-11-23 to 2026-12-10).** `.github/dependabot.yml` skipped both packages at `>= 11.15.0, < 11.17.0`, and they stayed on `11.14.0`. The hold was lifted when `11.23.0` passed the placeholder-credential `astro sync` above and `npm run build`. That combined bump replaced Dependabot #622–#624, and the `@sentry/bundler-plugins → glob` override came out with it (see the package overrides list in [§ npm audit policy](#npm-audit-policy)).
 
