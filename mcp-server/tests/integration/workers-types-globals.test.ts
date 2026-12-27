@@ -277,6 +277,11 @@ const DECLARED_GLOBALS: ReadonlySet<string> = new Set([
   'PerformanceObserverEntryList',
   'PerformanceResourceTiming',
   'PromiseRejectionEvent',
+  // +5.20261217.1 — a shadow, handled like the Performance Observer names
+  // above: @types/node declares it globally too (web-globals/domexception.d.ts)
+  // with the identical shape (`quota` / `requested`, same constructor). Nothing
+  // in mcp-server references it, and the Workers definition is the runtime one.
+  'QuotaExceededError',
   'R2Object',
   'ReadableByteStreamController',
   'ReadableStream',
