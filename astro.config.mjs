@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
-import sentry from '@sentry/astro';
+import sentry from '@sentry/astro/integration';
 import sitemap from '@astrojs/sitemap';
 import browserslist from 'browserslist';
 import { browserslistToTargets } from 'lightningcss';

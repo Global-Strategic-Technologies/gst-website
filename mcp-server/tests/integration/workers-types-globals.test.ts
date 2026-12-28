@@ -52,9 +52,14 @@
  *
  * Do not regenerate it mechanically — that defeats it. For each ADDED name ask:
  * does `@types/node` also declare this at global scope? If no, add it to the
- * snapshot. If yes, it belongs in assertion 1's `ACCEPTED_SHADOWS` with a
- * reason, or the bump gets held. Removals can be deleted freely; a name
- * disappearing cannot shadow anything.
+ * snapshot. If yes, and the name is on `NODE_GLOBALS_AT_RISK`, it belongs in
+ * assertion 1's `ACCEPTED_SHADOWS` with a reason, or the bump gets held. If yes
+ * but it is NOT on that list (nothing here uses it, and the Workers definition
+ * is the runtime one), add it to the snapshot with a comment saying so — the
+ * Performance Observer names and `QuotaExceededError` are the precedents.
+ * `ACCEPTED_SHADOWS` is only consulted for `NODE_GLOBALS_AT_RISK` names, so an
+ * entry there for any other name would never be read. Removals can be deleted
+ * freely; a name disappearing cannot shadow anything.
  *
  * ─── Reading the right copy ─────────────────────────────────────────────────
  *
@@ -277,6 +282,11 @@ const DECLARED_GLOBALS: ReadonlySet<string> = new Set([
   'PerformanceObserverEntryList',
   'PerformanceResourceTiming',
   'PromiseRejectionEvent',
+  // +5.20261217.1 — a shadow, handled like the Performance Observer names
+  // above: @types/node declares it globally too (web-globals/domexception.d.ts)
+  // with the identical shape (`quota` / `requested`, same constructor). Nothing
+  // in mcp-server references it, and the Workers definition is the runtime one.
+  'QuotaExceededError',
   'R2Object',
   'ReadableByteStreamController',
   'ReadableStream',
